@@ -4,7 +4,7 @@ This repository is PUBLIC. Never copy private household inventory, real client i
 addresses, keys, tokens, passwords, controller exports or captures into it. Use fictional examples;
 keep deployment values in ignored private files or a secret manager. Do not read secret values.
 
-Read README.md and docs/network-admin-plan.md before changing scope. Code lives in apps/<name>/;
+Read [repostate/context-map.md](repostate/context-map.md), README.md, and docs/network-admin-plan.md, and run `python3 repostate/repostate.py status` before changing scope. Code lives in apps/<name>/;
 shared designs and sanitized templates live in network/. Machine bootstrap remains in dotsetup.
 
 Run the affected app's tests before committing and add a succinct CHANGELOG.md entry. Do not

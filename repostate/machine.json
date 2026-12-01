@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "repo": "home-config",
+  "extends": "cluster:engineering@1",
+  "about": "Workflow statechart for home-config (public home infrastructure tools and sanitized templates; enforces unit tests, public-privacy checks, changelog discipline, and operator approval gates).",
+  "policy": {
+    "visibility": "public",
+    "privacy": "general",
+    "worktree_required": false,
+    "default_branch": "main",
+    "attribution_scan": true
+  },
+  "guards": {
+    "checks": [
+      "python3 -m unittest discover -s tests",
+      "npm --prefix apps/network-admin test",
+      "python3 repostate/repostate.py verify"
+    ],
+    "forbidden_public_patterns": [
+      "(?!example\\.ts\\.net)[a-z0-9-]+\\.[a-z0-9-]+\\.ts\\.net",
+      "-----BEGIN (OPENSSH|RSA|EC|PRIVATE) KEY-----"
+    ],
+    "default_approval_scope": "push"
+  },
+  "states": {
+    "unstarted": {
+      "read": [
+        "AGENTS.md",
+        "repostate/context-map.md",
+        "README.md",
+        "docs/network-admin-plan.md"
+      ]
+    }
+  }
+}

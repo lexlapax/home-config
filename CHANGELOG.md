@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-11-30
+
+- workflow: adopt self-contained public-safe `repostate` workflow state machine (`repostate/repostate.py`, `repostate/machine.json`, `repostate/context-map.md`, `repostate/workflows/operator-procedure.json`) and local pre-commit guard (`.githooks/pre-commit`).
+
 ## 2026-10-15
 
 - network: add a minimal standalone RADIUS pilot server template for private host packaging and validate it with real authentication packets.

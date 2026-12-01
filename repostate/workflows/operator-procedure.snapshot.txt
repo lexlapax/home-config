@@ -1,0 +1,19 @@
+# Transition snapshot for home-config (cluster: engineering)
+initial: researching
+
+[awaiting_operator_auth]
+  CANCEL: -> done
+  OPERATOR_AUTHORIZED: [has_approval_receipt] -> executing | -> awaiting_operator_auth
+[done] [terminal]
+  NEW_PROCEDURE: -> researching / clear_runtime_context
+[executing]
+  ROLLBACK_EXECUTED: -> procedure_drafted
+  VERIFIED_BEHAVIOR_RECORDED: -> done
+[paused]
+  RESUME: -> researching
+[procedure_drafted]
+  REQUEST_OPERATOR_ACTION: -> awaiting_operator_auth / record_context
+  REVISE: -> researching
+[researching]
+  PAUSE: -> paused / record_context
+  PROCEDURE_DRAFTED: -> procedure_drafted / record_context

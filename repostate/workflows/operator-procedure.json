@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "about": "Sub-workflow for home-config operator network procedures: verify current primary docs and versions -> draft exact numbered steps with verification and rollback -> obtain operator authorization -> record observed state separately from verified client egress.",
+  "guards": {
+    "default_approval_scope": "live-network"
+  },
+  "initial": "researching",
+  "states": {
+    "researching": {
+      "read": [
+        "AGENTS.md",
+        "docs/network-admin-plan.md"
+      ],
+      "on": {
+        "PROCEDURE_DRAFTED": { "target": "procedure_drafted", "actions": ["record_context"] },
+        "PAUSE": { "target": "paused", "actions": ["record_context"] }
+      }
+    },
+    "procedure_drafted": {
+      "on": {
+        "REQUEST_OPERATOR_ACTION": { "target": "awaiting_operator_auth", "actions": ["record_context"] },
+        "REVISE": "researching"
+      }
+    },
+    "awaiting_operator_auth": {
+      "pause": true,
+      "on": {
+        "OPERATOR_AUTHORIZED": [
+          { "guard": "has_approval_receipt", "target": "executing" },
+          { "target": "awaiting_operator_auth" }
+        ],
+        "CANCEL": "done"
+      }
+    },
+    "executing": {
+      "on": {
+        "VERIFIED_BEHAVIOR_RECORDED": "done",
+        "ROLLBACK_EXECUTED": "procedure_drafted"
+      }
+    },
+    "paused": {
+      "pause": true,
+      "on": {
+        "RESUME": "researching"
+      }
+    },
+    "done": {
+      "terminal": true,
+      "on": {
+        "NEW_PROCEDURE": { "target": "researching", "actions": ["clear_runtime_context"] }
+      }
+    }
+  }
+}
